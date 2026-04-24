@@ -8,23 +8,23 @@ import {
 } from './types';
 
 const petImages = [
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20golden%20retriever%20dog%20portrait%20professional%20photo&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=adorable%20tabby%20cat%20looking%20at%20camera%20professional%20photo&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=friendly%20labrador%20puppy%20sitting%20professional%20photo&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20persian%20cat%20fluffy%20white%20professional%20photo&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=happy%20shiba%20inu%20dog%20smiling%20professional%20photo&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=playful%20british%20shorthair%20cat%20professional%20photo&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=german%20shepherd%20puppy%20cute%20professional%20photo&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ragdoll%20cat%20beautiful%20blue%20eyes%20professional%20photo&image_size=square_hd',
+  'https://picsum.photos/seed/dog1/400/400',
+  'https://picsum.photos/seed/cat1/400/400',
+  'https://picsum.photos/seed/dog2/400/400',
+  'https://picsum.photos/seed/cat2/400/400',
+  'https://picsum.photos/seed/dog3/400/400',
+  'https://picsum.photos/seed/cat3/400/400',
+  'https://picsum.photos/seed/dog4/400/400',
+  'https://picsum.photos/seed/cat4/400/400',
 ];
 
 const crowdfundingImages = [
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=animal%20rescue%20shelter%20with%20dogs%20and%20cats%20warm%20atmosphere&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=veterinarian%20treating%20injured%20dog%20compassionate%20professional&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=group%20of%20happy%20rescued%20animals%20playing%20together&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=building%20new%20animal%20shelter%20construction%20site&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=medical%20supplies%20for%20animal%20rescue%20organization&image_size=square_hd',
-  'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=volunteers%20feeding%20stray%20animals%20compassionate%20scene&image_size=square_hd',
+  'https://picsum.photos/seed/shelter1/600/400',
+  'https://picsum.photos/seed/vet1/600/400',
+  'https://picsum.photos/seed/animals1/600/400',
+  'https://picsum.photos/seed/building1/600/400',
+  'https://picsum.photos/seed/medical1/600/400',
+  'https://picsum.photos/seed/volunteer1/600/400',
 ];
 
 export const mockPets: Pet[] = [

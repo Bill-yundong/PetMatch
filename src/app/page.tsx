@@ -48,8 +48,8 @@ export default function Home() {
       {/* Features Section */}
       <section className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="text-center p-6">
-            <div className="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          <Link href="/adopt" className="text-center p-6 group">
+            <div className="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
               <Heart className="w-8 h-8 text-primary-600" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">
@@ -58,22 +58,20 @@ export default function Home() {
             <p className="text-gray-600">
               为流浪动物寻找温暖的家，通过领养代替购买，让每一个生命都被爱。
             </p>
-          </div>
-          <div className="text-center p-6">
-            <Link href="/radar" className="block group">
-              <div className="bg-gradient-to-br from-purple-100 to-purple-200 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                <Radar className="w-8 h-8 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold text-gray-800 mb-2">
-                寻宠雷达
-              </h3>
-              <p className="text-gray-600">
-                基于地理位置的智能推荐，自动发现您周边 5-10 公里内的待领养毛孩子。
-              </p>
-            </Link>
-          </div>
-          <div className="text-center p-6">
-            <div className="bg-secondary-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          </Link>
+          <Link href="/radar" className="text-center p-6 group">
+            <div className="bg-gradient-to-br from-purple-100 to-purple-200 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+              <Radar className="w-8 h-8 text-purple-600" />
+            </div>
+            <h3 className="text-xl font-bold text-gray-800 mb-2">
+              寻宠雷达
+            </h3>
+            <p className="text-gray-600">
+              基于地理位置的智能推荐，自动发现您周边 5-10 公里内的待领养毛孩子。
+            </p>
+          </Link>
+          <Link href="/crowdfunding" className="text-center p-6 group">
+            <div className="bg-secondary-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
               <DollarSign className="w-8 h-8 text-secondary-600" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">
@@ -82,9 +80,9 @@ export default function Home() {
             <p className="text-gray-600">
               为流浪动物救助项目提供资金支持，透明公开，每一分钱都用于救助。
             </p>
-          </div>
-          <div className="text-center p-6">
-            <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+          </Link>
+          <Link href="/about" className="text-center p-6 group">
+            <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
               <Users className="w-8 h-8 text-green-600" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">
@@ -93,7 +91,7 @@ export default function Home() {
             <p className="text-gray-600">
               加入我们的爱心社区，分享领养经验，交流救助心得，共同守护这些小生命。
             </p>
-          </div>
+          </Link>
         </div>
       </section>
 

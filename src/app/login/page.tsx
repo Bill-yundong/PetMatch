@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { 
   Mail, 
   Lock, 
@@ -12,8 +13,11 @@ import {
   Chrome
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/lib/context/AuthContext';
 
 export default function LoginPage() {
+  const router = useRouter();
+  const { login, isLoggedIn } = useAuth();
   const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -61,10 +65,18 @@ export default function LoginPage() {
 
     setIsLoading(true);
     
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    setIsLoading(false);
-    alert(isLogin ? '登录成功！' : '注册成功！');
+    try {
+      const success = await login(formData.email, formData.password, formData.name);
+      
+      if (success) {
+        setIsLoading(false);
+        alert(isLogin ? '登录成功！' : '注册成功！');
+        router.push('/');
+      }
+    } catch (error) {
+      setIsLoading(false);
+      alert('登录失败，请重试');
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
