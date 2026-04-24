@@ -25,6 +25,7 @@ import {
   getMockNearbyPets
 } from '@/lib/services/geolocation';
 import { cn } from '@/lib/utils';
+import { getDefaultPetImageSrc } from '@/components/ui/DefaultPetImage';
 
 const BEIJING_LOCATION: Coordinates = {
   latitude: 39.9042,
@@ -39,6 +40,18 @@ export default function RadarPage() {
   const [selectedRadius, setSelectedRadius] = useState<number>(10);
   const [selectedType, setSelectedType] = useState<'all' | 'dog' | 'cat'>('all');
   const [selectedPet, setSelectedPet] = useState<NearbyPet | null>(null);
+  const [imageErrors, setImageErrors] = useState<Set<string>>(new Set());
+
+  const handleImageError = (petId: string) => {
+    setImageErrors((prev) => new Set(prev).add(petId));
+  };
+
+  const getImageSrc = (pet: NearbyPet): string => {
+    if (imageErrors.has(pet.id) || !pet.image) {
+      return getDefaultPetImageSrc(pet.type as 'dog' | 'cat');
+    }
+    return pet.image;
+  };
 
   const loadNearbyPets = useCallback((location: Coordinates, radius: number) => {
     const pets = getMockNearbyPets(location, radius);
@@ -350,11 +363,12 @@ export default function RadarPage() {
                         {/* Pet Image */}
                         <div className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
                           <Image
-                            src={pet.image}
+                            src={getImageSrc(pet)}
                             alt={pet.name}
                             fill
                             className="object-cover"
                             sizes="80px"
+                            onError={() => handleImageError(pet.id)}
                           />
                         </div>
 
@@ -415,11 +429,12 @@ export default function RadarPage() {
             <div className="relative">
               <div className="aspect-video relative">
                 <Image
-                  src={selectedPet.image}
+                  src={getImageSrc(selectedPet)}
                   alt={selectedPet.name}
                   fill
                   className="object-cover"
                   priority
+                  onError={() => handleImageError(selectedPet.id)}
                 />
                 <button
                   onClick={() => setSelectedPet(null)}

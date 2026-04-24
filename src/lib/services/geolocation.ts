@@ -314,7 +314,7 @@ export function getMockNearbyPets(userLocation: Coordinates, radius: number = 10
       type: breed.type,
       gender: i % 2 === 0 ? 'male' : 'female',
       age: `${Math.floor(Math.random() * 5) + 1}岁`,
-      image: `https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20${breed.type === 'dog' ? 'dog' : 'cat'}%20portrait%20professional%20photo&image_size=square_hd`,
+      image: `https://picsum.photos/seed/radar-${breed.type}-${i}/400/400`,
       latitude: userLocation.latitude + toDegrees(latOffset),
       longitude: userLocation.longitude + toDegrees(lonOffset),
       distance: Math.round(distance * 10) / 10,

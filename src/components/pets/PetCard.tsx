@@ -2,14 +2,19 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 import { Pet } from '@/lib/types';
 import { Heart, MapPin, CheckCircle } from 'lucide-react';
+import { getDefaultPetImageSrc } from '@/components/ui/DefaultPetImage';
 
 interface PetCardProps {
   pet: Pet;
 }
 
 export default function PetCard({ pet }: PetCardProps) {
+  const [imgError, setImgError] = useState(false);
+  const [imgSrc, setImgSrc] = useState<string>(pet.images[0] || '');
+
   const statusColors = {
     available: 'bg-green-500',
     pending: 'bg-yellow-500',
@@ -22,15 +27,25 @@ export default function PetCard({ pet }: PetCardProps) {
     adopted: '已领养',
   };
 
+  const handleImageError = () => {
+    if (!imgError) {
+      setImgError(true);
+      setImgSrc(getDefaultPetImageSrc(pet.type as 'dog' | 'cat'));
+    }
+  };
+
+  const displaySrc = imgError ? getDefaultPetImageSrc(pet.type as 'dog' | 'cat') : (pet.images[0] || '');
+
   return (
     <Link href={`/adopt/${pet.id}`} className="card group">
       <div className="relative aspect-square overflow-hidden">
         <Image
-          src={pet.images[0]}
+          src={displaySrc}
           alt={pet.name}
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-110"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          onError={handleImageError}
         />
         <div className="absolute top-3 left-3">
           <span className={`${statusColors[pet.status]} text-white text-xs font-medium px-3 py-1 rounded-full`}>

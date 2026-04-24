@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { getPetById } from '@/lib/data';
 import { formatDate } from '@/lib/utils';
+import { getDefaultPetImageSrc } from '@/components/ui/DefaultPetImage';
 
 interface PetDetailPageProps {
   params: {
@@ -29,6 +30,7 @@ export default function PetDetailPage({ params }: PetDetailPageProps) {
   const pet = getPetById(params.id);
   const [currentImage, setCurrentImage] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
+  const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
 
   if (!pet) {
     notFound();
@@ -54,6 +56,17 @@ export default function PetDetailPage({ params }: PetDetailPageProps) {
     setCurrentImage((prev) => (prev - 1 + pet.images.length) % pet.images.length);
   };
 
+  const handleImageError = (index: number) => {
+    setImageErrors((prev) => new Set(prev).add(index));
+  };
+
+  const getImageSrc = (index: number): string => {
+    if (imageErrors.has(index) || !pet.images[index]) {
+      return getDefaultPetImageSrc(pet.type as 'dog' | 'cat');
+    }
+    return pet.images[index];
+  };
+
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Breadcrumb */}
@@ -72,11 +85,12 @@ export default function PetDetailPage({ params }: PetDetailPageProps) {
           <div className="relative">
             <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
               <Image
-                src={pet.images[currentImage]}
+                src={getImageSrc(currentImage)}
                 alt={pet.name}
                 fill
                 className="object-cover"
                 priority
+                onError={() => handleImageError(currentImage)}
               />
               {pet.images.length > 1 && (
                 <>
@@ -114,10 +128,11 @@ export default function PetDetailPage({ params }: PetDetailPageProps) {
                     }`}
                   >
                     <Image
-                      src={image}
+                      src={getImageSrc(index)}
                       alt={`${pet.name} ${index + 1}`}
                       fill
                       className="object-cover"
+                      onError={() => handleImageError(index)}
                     />
                   </button>
                 ))}
