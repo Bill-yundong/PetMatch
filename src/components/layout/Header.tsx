@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, X, Search, User, Heart } from 'lucide-react';
+import { Menu, X, Search, User, Heart, Radar } from 'lucide-react';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -28,6 +28,13 @@ export default function Header() {
               className="text-gray-700 hover:text-primary-600 font-medium transition-colors"
             >
               首页
+            </Link>
+            <Link
+              href="/radar"
+              className="text-gray-700 hover:text-primary-600 font-medium transition-colors flex items-center gap-1"
+            >
+              <Radar className="w-4 h-4" />
+              寻宠雷达
             </Link>
             <Link
               href="/adopt"
@@ -91,6 +98,14 @@ export default function Header() {
                 onClick={() => setIsMenuOpen(false)}
               >
                 首页
+              </Link>
+              <Link
+                href="/radar"
+                className="text-gray-700 hover:text-primary-600 font-medium py-2 flex items-center gap-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <Radar className="w-4 h-4" />
+                寻宠雷达
               </Link>
               <Link
                 href="/adopt"
