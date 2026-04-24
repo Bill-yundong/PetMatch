@@ -7,6 +7,34 @@ const config: Config = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    fontFamily: {
+      sans: [
+        '-apple-system',
+        'BlinkMacSystemFont',
+        'Segoe UI',
+        'Roboto',
+        'Helvetica Neue',
+        'Arial',
+        'Noto Sans SC',
+        'sans-serif',
+      ],
+      serif: [
+        'Georgia',
+        'Cambria',
+        'Times New Roman',
+        'Times',
+        'Noto Serif SC',
+        'serif',
+      ],
+      mono: [
+        'ui-monospace',
+        'SFMono-Regular',
+        'Menlo',
+        'Monaco',
+        'Consolas',
+        'monospace',
+      ],
+    },
     extend: {
       colors: {
         primary: {

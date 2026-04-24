@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Heart, Paws, DollarSign, Users } from "lucide-react";
+import { Heart, DollarSign, Users } from "lucide-react";
 import PetCard from "@/components/pets/PetCard";
 import CrowdfundingCard from "@/components/crowdfunding/CrowdfundingCard";
 import { getFeaturedPets, getActiveCrowdfundings } from "@/lib/data";
@@ -43,7 +43,7 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="text-center p-6">
             <div className="bg-primary-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Paws className="w-8 h-8 text-primary-600" />
+              <Heart className="w-8 h-8 text-primary-600" />
             </div>
             <h3 className="text-xl font-bold text-gray-800 mb-2">
               流浪动物领养
